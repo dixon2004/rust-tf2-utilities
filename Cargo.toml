@@ -1,0 +1,20 @@
+[package]
+name = "tf2-utilities"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Get information about TF2 items, effects, skins and more"
+license = "MIT"
+repository = "https://github.com/dixon2004/rust-tf2-utilities"
+readme = "README.md"
+keywords = ["tf2", "teamfortress2", "steam", "trade", "trading"]
+include = ["/src", "/README.md", "/LICENSE"]
+
+[dependencies]
+indexmap = { version = "2.15.0", features = ["serde"] }
+# Hide the API key from the trace log of ureq
+log = { version = "0.4.35", features = ["max_level_debug"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = { version = "1.0.157", features = ["float_roundtrip"] }
+unicode-normalization = "0.1.26"
+ureq = "3.6.0"
