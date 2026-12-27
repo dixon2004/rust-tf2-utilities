@@ -1,0 +1,36 @@
+name: Upload Rust Crate
+
+on:
+  release:
+    types: [published]
+  # Manual runs don't upload anything
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  crates-io-publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+
+    environment:
+      name: crates-io
+      url: https://crates.io/crates/tf2-utilities
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Run tests
+        run: cargo test --locked
+
+      - name: Log in to crates.io
+        id: auth
+        uses: rust-lang/crates-io-auth-action@v1
+
+      - name: Publish crate to crates.io
+        run: cargo publish --locked ${{ github.event_name != 'release' && '--dry-run' || '' }}
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
